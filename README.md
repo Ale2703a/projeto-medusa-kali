@@ -147,7 +147,10 @@ Com a credencial padrão **`admin` / `password`**, o acesso à **DVWA v1.0.7** f
 Também foi executado um teste automatizado com o Medusa usando o módulo `-M http`:
 
 ```bash
-medusa -h 192.168.56.101 -U user.txt -P pass.txt -M http \ -m PAGE:'dvwa/login.php' \ -m FORM:'username=^USER^&password=^PASS^&Login=Login' \ -m 'FAIL=Login failed' -t 6
+medusa -h 192.168.56.101 -U user.txt -P pass.txt -M http \
+-m PAGE:'dvwa/login.php' \
+-m FORM:'username=^USER^&password=^PASS^&Login=Login' \
+-m 'FAIL=Login failed' -t 6
 ```
 
 **Observação sobre o teste automatizado:** durante a execução, o Medusa exibiu avisos de parâmetros inválidos (`WARNING: Invalid method: PAGE.`, `WARNING: Invalid method: FORM.` e `WARNING: Invalid method: FAIL=Login failed.`) e listou múltiplas combinações com `[SUCCESS]`. Diante desses avisos, os resultados retornados pelo Medusa nessa execução não podem ser considerados autenticações confirmadas, reforçando a necessidade de validação manual — como a realizada no navegador com `admin` / `password`:
